@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notes Manager</title>
+    <style>
+        .segment { border: 1px solid #ccc; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+        .btn-primary {
+            background-color: #009879; /* Teal */
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        .input-group input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px; /* Space between inputs */
+            align-items: flex-end; /* Align button with input boxes */
+        }
+        .input-group {
+            flex: 1; /* Inputs take equal space */
+            display: flex;
+            flex-direction: column;
+        }
+        .input-group label {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .styled-table {
+            width: 100%; /* Fills the container width */
+            border-collapse: collapse;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.9em;
+            background-color: #ffffff;
+        }
+        .col-title {
+            width: 30%;
+            white-space: nowrap; /* Prevents ID from wrapping if it gets too small */
+        }
+
+        .col-description {
+            width: 50%;
+            white-space: nowrap; /* Prevents ID from wrapping if it gets too small */
+        }
+
+        .col-creationTime {
+            width: 10%;
+            white-space: nowrap; /* Prevents ID from wrapping if it gets too small */
+        }
+
+        .col-option {
+            width: 10%;
+            white-space: nowrap; /* Prevents ID from wrapping if it gets too small */
+        }
+
+        /* 1. Style the Red Button */
+        .btn-danger {
+            background-color: #dc3545; /* Professional Red */
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
+        }
+
+        h1 {
+            font-size: 2em;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            margin-bottom: 16px;
+            padding: 10px;
+            background-color: #008f70;
+            border-bottom: 2px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Notes Dashboard</h1>
+
+<div class="segment">
+    <h2>Create New Note</h2>
+    <form action="/createNote" method="POST">
+        <div class="form-row">
+            <div class="input-group">
+                <label for="title">Title:</label><br>
+                <input type="text" id="title" name="title" maxlength="20" required>
+            </div>
+            <div class="input-group">
+                <label for="description">Description:</label><br>
+                <textarea id="description" name="description" maxlength="100" required></textarea>
+            </div>
+        </div>
+        <br>
+        <button type="submit" class="btn-primary">Add Note</button>
+    </form>
+</div>
+
+<div class="segment">
+    <h2>Existing Notes</h2>
+
+    {#if notes.isEmpty}
+        <p>No notes found. Create one above!</p>
+    {#else}
+
+            <table class="styled-table">
+                <thead>
+                <tr>
+                    <th class="col-title">Title</th>
+                    <th class="col-description">Description</th>
+                    <th class="col-creationTime">Created At</th>
+                    <th class="col-option"></th>
+                </tr>
+                </thead>
+                <tbody>
+                {#for note in notes}
+                    <tr>
+                        <td>{note.title}</td>
+                        <td>{note.description}</td>
+                        <td>{note.creationTime}</td>
+                        <td>
+                            <form action="/deleteNote" method="POST">
+                                <input type="hidden" name="_method" value="DELETE">
+                                <input type="hidden" id="title" name="title" value="{note.title}">
+                                <button type="submit" class="btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {/for}
+                </tbody>
+            </table>
+        </form>
+    {/if}
+</div>
+
+</body>
+</html>
